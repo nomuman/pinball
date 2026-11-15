@@ -1,161 +1,58 @@
-# I/O Pinball
+# I/O Pinball / nomuman fork
 
-[![Pinball Header][logo]][pinball_link]
+FlutterとFirebaseで作られたGoogle I/O 2022向けピンボールゲームのフォークです。上流は [flutter-team-archive/pinball](https://github.com/flutter-team-archive/pinball) で、元のゲームはGoogleとVery Good Venturesが開発しました。
 
-[![io_pinball][build_status_badge]][workflow_link]
-![coverage][coverage_badge]
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+このREADMEでは現在のコード構成と起動方法を説明しています。ゲーム本体をnomumanの独自作品として紹介するものではありません。
 
-A Pinball game built with [Flutter][flutter_link] and [Firebase][firebase_link] for [Google I/O 2022][google_io_link].
+![I/O Pinball](art/readme_header.png)
 
-[Try it now][pinball_link] and [learn about how it's made][blog_link].
+## 含まれるもの
 
-_Built by [Very Good Ventures][very_good_ventures_link] in partnership with Google_
+- FlutterとFlame・Forge2Dを使ったゲーム画面、キャラクター、演出
+- Firebase匿名認証とランキング用のデータ処理
+- オーディオ、テーマ、UI、ゲーム部品などのパッケージ
+- ユニットテスト・ウィジェットテストと翻訳リソース
 
-_Created using [Very Good CLI][very_good_cli_link] 🤖_
+上流の公開デモは [pinball.flutter.dev](https://pinball.flutter.dev) にあります。このフォークのデプロイ先ではありません。
 
----
+## フォークの変更履歴
 
-## Getting Started 🚀
+このリポジトリには上流から引き継いだコードとテストが含まれます。独自の追加機能や改善効果を、このREADMEで検証済みとして主張していません。履歴は [コミット一覧](https://github.com/nomuman/pinball/commits/main/) で確認できます。
 
-### Firebase
-First, please create a Firebase project for development. 
-After you create your project, remember to activate the following features:
-    - **Authentication** with the **anonymous** option
-    - **Firestore** with the rules in firestore.rules.
+## ローカルで起動する
 
-Next, use the instructions on [Firebase website](https://firebase.google.com/docs/flutter/setup?platform=web) to set up the **flutterfire_cli**.
+Flutter SDKとWeb向けの開発環境が必要です。現在の `pubspec.yaml` はDart SDK `^3.4.3` を指定しています。
 
-Allow it to override the **lib/firebase_options.dart** file with your project settings.
-
-### Running locally
-To run the desired project either use the launch configuration in VSCode/Android Studio or use the following commands:
+自分のFirebase開発用プロジェクトを用意し、匿名認証とFirestoreを設定してください。[Firestoreルール](firestore.rules) を確認し、FlutterFire CLIで `lib/firebase_options.dart` を自分のプロジェクト用に設定します。リポジトリに残る既存の接続設定を、自分の開発用環境として使わないでください。
 
 ```sh
-$ flutter run -d chrome
+flutter pub get
+flutter run -d chrome
 ```
 
-_\*I/O Pinball works on Web for desktop and mobile._
+設定の手順は [FirebaseのFlutter向け資料](https://firebase.google.com/docs/flutter/setup?platform=web) を参照してください。
 
----
-
-## Running Tests 🧪
-
-To run all unit and widget tests use the following command:
+## テストと確認範囲
 
 ```sh
-$ flutter test --coverage --test-randomize-ordering-seed random
+flutter test --coverage --test-randomize-ordering-seed random
 ```
 
-To view the generated coverage report you can use [lcov](https://github.com/linux-test-project/lcov).
+このコマンドはルートのテストを対象にします。各パッケージにもテストがあり、構成は [.github/workflows](.github/workflows) にあります。
 
-```sh
-# Generate Coverage Report
-$ genhtml coverage/lcov.info -o coverage/
-# Open Coverage Report
-$ open coverage/index.html
-```
+今回のREADME更新ではコード、依存関係、テストの配置を照合しました。現在のFlutterでのビルド、ゲームの実行、Firebaseとの接続、テストの再実行は行っていません。
 
----
+## コードと翻訳
 
-## Working with Translations 🌐
+| 場所 | 内容 |
+|---|---|
+| [lib](lib) | アプリとゲーム画面 |
+| [packages](packages) | ゲーム部品、音声、認証、ランキングなど |
+| [test](test) | アプリのテスト |
+| [lib/l10n/arb](lib/l10n/arb) | ARB形式の翻訳リソース |
 
-This project relies on [flutter_localizations][flutter_localizations_link] and follows the [official internationalization guide for Flutter][internationalization_link].
+翻訳の追加は [Flutterの国際化ガイド](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization) を参照してください。
 
-### Adding Strings
+## ライセンス
 
-1. To add a new localizable string, open the `app_en.arb` file at `lib/l10n/arb/app_en.arb`.
-
-```arb
-{
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    }
-}
-```
-
-2. Then add a new key/value and description
-
-```arb
-{
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    },
-    "helloWorld": "Hello World",
-    "@helloWorld": {
-        "description": "Hello World Text"
-    }
-}
-```
-
-3. Use the new string
-
-```dart
-import 'package:pinball/l10n/l10n.dart';
-
-@override
-Widget build(BuildContext context) {
-  final l10n = context.l10n;
-  return Text(l10n.helloWorld);
-}
-```
-
-### Adding Translations
-
-1. For each supported locale, add a new ARB file in `lib/l10n/arb`.
-
-```
-├── l10n
-│   ├── arb
-│   │   ├── app_en.arb
-│   │   └── app_es.arb
-```
-
-2. Add the translated strings to each `.arb` file:
-
-`app_en.arb`
-
-```arb
-{
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    }
-}
-```
-
-`app_es.arb`
-
-```arb
-{
-    "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
-    }
-}
-```
-
-[build_status_badge]: https://github.com/flutter/pinball/actions/workflows/main.yaml/badge.svg
-[coverage_badge]: coverage_badge.svg
-[firebase_link]: https://firebase.google.com/
-[flutter_link]: https://flutter.dev
-[flutter_localizations_link]: https://api.flutter.dev/flutter/flutter_localizations/flutter_localizations-library.html
-[google_io_link]: https://events.google.com/io/
-[blog_link]: https://medium.com/flutter/i-o-pinball-powered-by-flutter-and-firebase-d22423f3f5d
-[internationalization_link]: https://flutter.dev/docs/development/accessibility-and-localization/internationalization
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[logo]: art/readme_header.png
-[pinball_link]: https://pinball.flutter.dev
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
-[very_good_cli_link]: https://github.com/VeryGoodOpenSource/very_good_cli
-[very_good_ventures_link]: https://verygood.ventures/
-[workflow_link]: https://github.com/flutter/pinball/actions/workflows/main.yaml
+[MIT](LICENSE)。Very Good Venturesの著作権表示を引き継いでいます。
