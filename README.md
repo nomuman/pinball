@@ -1,58 +1,57 @@
-# I/O Pinball / nomuman fork
+# I/O Pinball · nomuman fork
 
-FlutterとFirebaseで作られたGoogle I/O 2022向けピンボールゲームのフォークです。上流は [flutter-team-archive/pinball](https://github.com/flutter-team-archive/pinball) で、元のゲームはGoogleとVery Good Venturesが開発しました。
-
-このREADMEでは現在のコード構成と起動方法を説明しています。ゲーム本体をnomumanの独自作品として紹介するものではありません。
+Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。Flutter と Flame で作られたゲームの実装を読み、手元の Firebase プロジェクトでランキング機能を試せます。
 
 ![I/O Pinball](art/readme_header.png)
 
-## 含まれるもの
+## このフォークで変えたところ
 
-- FlutterとFlame・Forge2Dを使ったゲーム画面、キャラクター、演出
-- Firebase匿名認証とランキング用のデータ処理
-- オーディオ、テーマ、UI、ゲーム部品などのパッケージ
-- ユニットテスト・ウィジェットテストと翻訳リソース
+- **Web の起動**　上流のアクセス解析タグと旧 Firebase SDK を外し、接続設定を [Flutter 側](lib/web_config.dart) にまとめました。設定がないときはセットアップの案内を表示します。
+- **ランキング**　表示時と得点登録の判定時に [上位10件](packages/leaderboard_repository/lib/src/leaderboard_repository.dart) だけを取得します。[Firestore のルール](firestore.rules) は匿名認証済みの利用者に、英大文字3字のイニシャル、正の整数の得点、キャラクターの3項目だけの登録を許可します。
+- **共有**　共有先は現在のページです。URL に付いたクエリとフラグメントは取り除きます。
 
-上流の公開デモは [pinball.flutter.dev](https://pinball.flutter.dev) にあります。このフォークのデプロイ先ではありません。
+## Web 版を起動する
 
-## フォークの変更履歴
-
-このリポジトリには上流から引き継いだコードとテストが含まれます。独自の追加機能や改善効果を、このREADMEで検証済みとして主張していません。履歴は [コミット一覧](https://github.com/nomuman/pinball/commits/main/) で確認できます。
-
-## ローカルで起動する
-
-Flutter SDKとWeb向けの開発環境が必要です。現在の `pubspec.yaml` はDart SDK `^3.4.3` を指定しています。
-
-自分のFirebase開発用プロジェクトを用意し、匿名認証とFirestoreを設定してください。[Firestoreルール](firestore.rules) を確認し、FlutterFire CLIで `lib/firebase_options.dart` を自分のプロジェクト用に設定します。リポジトリに残る既存の接続設定を、自分の開発用環境として使わないでください。
+CI と同じ Flutter 3.22.2 を使います。最初の2コマンドだけで、Firebase の接続設定がない場合の案内画面を確認できます。
 
 ```sh
 flutter pub get
 flutter run -d chrome
 ```
 
-設定の手順は [FirebaseのFlutter向け資料](https://firebase.google.com/docs/flutter/setup?platform=web) を参照してください。
+ゲームを動かす場合は、開発専用の [Firebase プロジェクト](https://firebase.google.com/docs/flutter/setup?platform=web) を使います。
 
-## テストと確認範囲
+1. Web アプリを登録し、Authentication で匿名ログインを有効にします。
+2. Cloud Firestore に `prohibitedInitials/list` ドキュメントを作ります。`prohibitedInitials` フィールドは配列で、禁止する文字列がなければ空配列にします。登録時にルールから参照します。
+3. 開発用データベースに [firestore.rules](firestore.rules) を適用します。イニシャルと得点は他のプレイヤーも読めるので、テスト用の文字列を使ってください。得点はクライアントから受け取ります。サーバー側でプレイ内容を検証する仕組みはありません。
+4. `cp firebase.local.example.json firebase.local.json` を実行し、Web アプリの `apiKey`、`appId`、`messagingSenderId`、`projectId` を対応する欄に記入します。
 
 ```sh
-flutter test --coverage --test-randomize-ordering-seed random
+flutter run -d chrome --dart-define-from-file=firebase.local.json
 ```
 
-このコマンドはルートのテストを対象にします。各パッケージにもテストがあり、構成は [.github/workflows](.github/workflows) にあります。
+`firebase.local.json` は Git の管理対象外です。値はビルドに含まれるため、サービスアカウントの秘密鍵やパスワードは入れないでください。ゲーム素材はリポジトリ内にあり、[Storage のルール](storage.rules) ではクライアントの読み書きを禁止しています。
 
-今回のREADME更新ではコード、依存関係、テストの配置を照合しました。現在のFlutterでのビルド、ゲームの実行、Firebaseとの接続、テストの再実行は行っていません。
+## コードを読む
 
-## コードと翻訳
-
-| 場所 | 内容 |
+| 調べたいこと | 入口 |
 |---|---|
-| [lib](lib) | アプリとゲーム画面 |
-| [packages](packages) | ゲーム部品、音声、認証、ランキングなど |
-| [test](test) | アプリのテスト |
-| [lib/l10n/arb](lib/l10n/arb) | ARB形式の翻訳リソース |
+| ゲームの状態と描画 | [lib/game](lib/game) |
+| ボールや盤面の構成 | [pinball_components](packages/pinball_components) |
+| 認証と得点の保存 | [authentication_repository](packages/authentication_repository) と [leaderboard_repository](packages/leaderboard_repository) |
+| 文言と翻訳 | [lib/l10n/arb](lib/l10n/arb) |
 
-翻訳の追加は [Flutterの国際化ガイド](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization) を参照してください。
+## 動作確認
 
-## ライセンス
+```sh
+flutter analyze
+flutter test --coverage
+flutter build web --web-renderer html
+cd packages/leaderboard_repository
+flutter pub get
+flutter test
+```
 
-[MIT](LICENSE)。Very Good Venturesの著作権表示を引き継いでいます。
+画像比較で差が出たときは、`test/game/components/backbox/failures/` の実行画像と基準画像を確認してください。ルートと各パッケージの CI は [.github/workflows](.github/workflows) にあります。
+
+[MIT License](LICENSE) · Very Good Ventures
