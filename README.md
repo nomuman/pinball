@@ -43,13 +43,16 @@ flutter run -d chrome --dart-define-from-file=firebase.local.json
 
 ## 動作確認
 
+ルートに加えて、コンポーネントの確認用アプリとランキング用パッケージの依存関係も準備します。
+
 ```sh
+flutter pub get --enforce-lockfile
+(cd packages/pinball_components/sandbox && flutter pub get --enforce-lockfile)
+(cd packages/leaderboard_repository && flutter pub get)
 flutter analyze
 flutter test --coverage
+(cd packages/leaderboard_repository && flutter test)
 flutter build web --web-renderer html
-cd packages/leaderboard_repository
-flutter pub get
-flutter test
 ```
 
 画像比較で差が出たときは、`test/game/components/backbox/failures/` の実行画像と基準画像を確認してください。ルートと各パッケージの CI は [.github/workflows](.github/workflows) にあります。
