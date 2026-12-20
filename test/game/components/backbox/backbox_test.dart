@@ -240,8 +240,9 @@ void main() {
       'renders correctly',
       setUp: (game, tester) async {
         await game.onLoad();
+        const pixelBoundaryOffset = 1 / 1024;
         game.camera
-          ..moveTo(Vector2(0, -130))
+          ..moveTo(Vector2(0, -130 - pixelBoundaryOffset))
           ..viewfinder.zoom = 6;
         await game.pump(
           Backbox.test(
