@@ -38,13 +38,9 @@ class LeaderboardRepository {
     LeaderboardEntryData entry,
   ) async {
     final leaderboard = await _fetchLeaderboardSortedByScore();
-    if (leaderboard.length < 10) {
+    if (leaderboard.length < _leaderboardLimit ||
+        entry.score > leaderboard.last.score) {
       await _saveScore(entry);
-    } else {
-      final tenthPositionScore = leaderboard[9].score;
-      if (entry.score > tenthPositionScore) {
-        await _saveScore(entry);
-      }
     }
   }
 
@@ -53,6 +49,7 @@ class LeaderboardRepository {
       final querySnapshot = await _firebaseFirestore
           .collection(_leaderboardCollectionName)
           .orderBy(_scoreFieldName, descending: true)
+          .limit(_leaderboardLimit)
           .get();
       final documents = querySnapshot.docs;
       return documents.toLeaderboard();
@@ -61,9 +58,9 @@ class LeaderboardRepository {
     }
   }
 
-  Future<void> _saveScore(LeaderboardEntryData entry) {
+  Future<void> _saveScore(LeaderboardEntryData entry) async {
     try {
-      return _firebaseFirestore
+      await _firebaseFirestore
           .collection(_leaderboardCollectionName)
           .add(entry.toJson());
     } on Exception catch (error, stackTrace) {

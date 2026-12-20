@@ -132,6 +132,7 @@ app.*.map.json
 .firebase
 firebase.json
 lib/firebase_options.dart
+/firebase.local.json
 
 test/.test_runner.dart
 web/__/firebase/init.js

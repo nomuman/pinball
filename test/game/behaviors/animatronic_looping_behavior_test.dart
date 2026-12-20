@@ -60,6 +60,7 @@ void main() {
           ..animation = animation;
         await game.ensureAdd(spriteAnimationComponent);
         await spriteAnimationComponent.add(behavior);
+        await game.ready();
       },
       verify: (game, _) async {
         final spriteAnimationComponent =
@@ -82,6 +83,7 @@ void main() {
         final spriteAnimationComponent = _TestSpriteAnimationComponent();
         await game.ensureAdd(spriteAnimationComponent);
         await spriteAnimationComponent.add(behavior);
+        await game.ready();
         spriteAnimationComponent.playing = false;
       },
       verify: (game, tester) async {
@@ -105,6 +107,7 @@ void main() {
 
         await game.ensureAdd(spriteAnimationComponent);
         await spriteAnimationComponent.add(behavior);
+        await game.ready();
       },
       verify: (game, _) async {
         final spriteAnimationComponent =
@@ -131,6 +134,7 @@ void main() {
 
         await spriteAnimationComponent.add(behavior);
         await game.ensureAdd(spriteAnimationComponent);
+        await game.ready();
       },
       verify: (game, _) async {
         final spriteAnimationComponent =
