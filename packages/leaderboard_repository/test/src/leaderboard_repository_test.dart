@@ -173,6 +173,7 @@ void main() {
             .thenAnswer((_) async => documentReference);
         when(() => collectionReference.orderBy('score', descending: true))
             .thenAnswer((_) => query);
+        when(() => query.limit(10)).thenReturn(query);
         when(query.get).thenAnswer((_) async => querySnapshot);
         when(() => querySnapshot.docs).thenReturn(queryDocumentSnapshots);
         when(() => documentReference.id).thenReturn(entryDocumentId);
@@ -192,6 +193,7 @@ void main() {
           'saves the new score if the existing leaderboard '
           'has less than 10 scores', () async {
         await leaderboardRepository.addLeaderboardEntry(leaderboardEntry);
+        verify(() => query.limit(10)).called(1);
         verify(
           () => collectionReference.add(leaderboardEntry.toJson()),
         ).called(1);
@@ -201,7 +203,7 @@ void main() {
           'throws AddLeaderboardEntryException '
           'when adding a new entry fails', () async {
         when(() => collectionReference.add(leaderboardEntry.toJson()))
-            .thenThrow(Exception('oops'));
+            .thenAnswer((_) async => throw Exception('oops'));
         expect(
           () => leaderboardRepository.addLeaderboardEntry(leaderboardEntry),
           throwsA(isA<AddLeaderboardEntryException>()),
