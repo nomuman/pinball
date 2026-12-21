@@ -1,17 +1,62 @@
 name: pinball
 
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-  
-on: [pull_request, push]
 
 jobs:
   build:
-    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
-    with:
-      flutter_channel: stable
-      flutter_version: 3.22.2
-      coverage_excludes: "lib/gen/*.dart"
-      test_optimization: false
-      
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        directory:
+          - .
+          - packages/authentication_repository
+          - packages/geometry
+          - packages/leaderboard_repository
+          - packages/pinball_audio
+          - packages/pinball_components
+          - packages/pinball_flame
+          - packages/pinball_theme
+          - packages/pinball_ui
+          - packages/platform_helper
+          - packages/share_repository
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: '3.22.2'
+          cache: true
+      - name: Resolve dependencies
+        run: |
+          if [ -f pubspec.lock ]; then
+            flutter pub get --enforce-lockfile
+          else
+            flutter pub get
+          fi
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --no-pub lib test
+      - name: Test and verify line coverage
+        run: |
+          dart pub global activate very_good_cli 0.22.2
+          very_good test --coverage --no-optimization --min-coverage 100 --exclude-coverage 'lib/{gen,src/generated}/*.dart'
+      - name: Build web app
+        if: matrix.directory == '.'
+        run: flutter build web --web-renderer html
