@@ -14,9 +14,15 @@ class WebConfig {
   final String messagingSenderId;
   final String projectId;
 
+  List<String> get missingKeys => [
+        if (apiKey.trim().isEmpty) 'FIREBASE_API_KEY',
+        if (appId.trim().isEmpty) 'FIREBASE_APP_ID',
+        if (messagingSenderId.trim().isEmpty) 'FIREBASE_MESSAGING_SENDER_ID',
+        if (projectId.trim().isEmpty) 'FIREBASE_PROJECT_ID',
+      ];
+
   FirebaseOptions? get options {
-    if ([apiKey, appId, messagingSenderId, projectId]
-        .any((s) => s.trim().isEmpty)) {
+    if (missingKeys.isNotEmpty) {
       return null;
     }
     return FirebaseOptions(
