@@ -1,11 +1,7 @@
 # pinball_components
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+[部品の一覧](lib/src/components/components.dart)から個別の実装を開けます。1つだけブラウザで確認するには[確認用アプリ](sandbox/README.md)を使います。
 
-Package with the UI game components for the Pinball Game
+[描画のテスト例](test/src/components/rocket_test.dart)は、必要な画像を読み込んで表示し、保存済みの基準画像と比べます。差が出たときの確認方法は[アプリのテスト手順](../../README.md#動作確認)にあります。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

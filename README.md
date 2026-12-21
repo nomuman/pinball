@@ -39,7 +39,11 @@ flutter run -d chrome --dart-define-from-file=firebase.local.json
 
 | 調べたいこと | 入口 |
 |---|---|
-| ゲームの状態と描画 | [lib/game](lib/game) |
+| ゲームの状態と描画 | [lib/game](lib/game) と [pinball_flame](packages/pinball_flame) |
+| 円弧や曲線の座標 | [geometry](packages/geometry) |
+| 音楽と効果音 | [pinball_audio](packages/pinball_audio) |
+| ボタンやテーマ | [pinball_ui](packages/pinball_ui) と [pinball_theme](packages/pinball_theme) |
+| 端末の種類と共有リンク | [platform_helper](packages/platform_helper) と [share_repository](packages/share_repository) |
 | ボールや盤面の構成 | [pinball_components](packages/pinball_components) |
 | 認証と得点の保存 | [authentication_repository](packages/authentication_repository) と [leaderboard_repository](packages/leaderboard_repository) |
 | 文言と翻訳 | [lib/l10n/arb](lib/l10n/arb) |

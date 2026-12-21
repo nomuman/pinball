@@ -16,7 +16,7 @@ class _TestBodyComponent extends BodyComponent {
 
 class _TestZIndexBodyComponent extends _TestBodyComponent with ZIndex {
   _TestZIndexBodyComponent({required int zIndex}) {
-    zIndex = zIndex;
+    this.zIndex = zIndex;
   }
 }
 
@@ -63,7 +63,8 @@ void main() {
       verify: (game, _) async {
         final behavior =
             game.descendants().whereType<ZIndexContactBehavior>().single;
-        final component = _TestZIndexBodyComponent(zIndex: 0);
+        final component = _TestZIndexBodyComponent(zIndex: 3);
+        expect(component.zIndex, 3);
 
         behavior.beginContact(component, _MockContact());
 
@@ -82,7 +83,8 @@ void main() {
       verify: (game, _) async {
         final behavior =
             game.descendants().whereType<ZIndexContactBehavior>().single;
-        final component = _TestZIndexBodyComponent(zIndex: 0);
+        final component = _TestZIndexBodyComponent(zIndex: 3);
+        expect(component.zIndex, 3);
 
         behavior.endContact(component, _MockContact());
 

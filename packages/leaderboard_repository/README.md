@@ -1,11 +1,7 @@
 # leaderboard_repository
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+[得点の登録](lib/src/leaderboard_repository.dart)では、得点順に最大10件を取得します。空きがあれば登録し、10件ある場合は10位を上回った得点だけを書き込みます。
 
-Repository to access leaderboard data in Firebase Cloud Firestore.
+[登録のテスト](test/src/leaderboard_repository_test.dart)と、[Firestoreへの書き込み条件](../../firestore.rules)を確認できます。11位以下のデータの整理は[サーバー側](../../functions/index.js)で行います。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

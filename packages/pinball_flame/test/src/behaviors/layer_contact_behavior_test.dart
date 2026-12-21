@@ -16,7 +16,7 @@ class _TestBodyComponent extends BodyComponent {
 
 class _TestLayeredBodyComponent extends _TestBodyComponent with Layered {
   _TestLayeredBodyComponent({required Layer layer}) {
-    layer = layer;
+    this.layer = layer;
   }
 }
 
@@ -61,7 +61,8 @@ void main() {
         await parent.ensureAdd(behavior);
       },
       verify: (game, _) async {
-        final component = _TestLayeredBodyComponent(layer: Layer.all);
+        final component = _TestLayeredBodyComponent(layer: Layer.opening);
+        expect(component.layer, Layer.opening);
         final behavior =
             game.descendants().whereType<LayerContactBehavior>().single;
 
@@ -83,7 +84,8 @@ void main() {
         await parent.ensureAdd(behavior);
       },
       verify: (game, _) async {
-        final component = _TestLayeredBodyComponent(layer: Layer.all);
+        final component = _TestLayeredBodyComponent(layer: Layer.opening);
+        expect(component.layer, Layer.opening);
         final behavior =
             game.descendants().whereType<LayerContactBehavior>().single;
 

@@ -1,11 +1,7 @@
 # pinball_flame
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+接触の対象を決める[レイヤー](lib/src/layer.dart)と、描画順を決める[ZIndex](lib/src/canvas/z_canvas_component.dart)を扱います。
 
-Set of out-of-the-way solutions for common Pinball game problems.
+[レイヤーのテスト](test/src/behaviors/layer_contact_behavior_test.dart)と[描画順のテスト](test/src/behaviors/z_index_contact_behavior_test.dart)では、接触の開始時と終了時を分け、設定した初期値から変わることを確認します。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

@@ -1,11 +1,7 @@
 # platform_helper
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+[`isMobile`](lib/src/platform_helper.dart) はFlutterの `defaultTargetPlatform` がiOSかAndroidなら `true` を返します。画面の幅やタッチ操作の有無は判定に使いません。
 
-Platform helper for Pinball application.
+[テスト](test/src/platform_helper_test.dart)では端末の種類を切り替えて結果を確かめます。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

@@ -12,6 +12,29 @@ class Binomial {
 }
 
 void main() {
+  test('arcs and ellipses need at least two sample points', () {
+    for (final count in [1, 0, -1]) {
+      expect(
+        () => calculateArc(
+          center: Vector2.zero(),
+          radius: 5,
+          angle: 1,
+          precision: count,
+        ),
+        throwsRangeError,
+      );
+      expect(
+        () => calculateEllipse(
+          center: Vector2.zero(),
+          majorRadius: 5,
+          minorRadius: 4,
+          precision: count,
+        ),
+        throwsRangeError,
+      );
+    }
+  });
+
   group('calculateArc', () {
     test('returns by default 100 points as indicated by precision', () {
       final points = calculateArc(
@@ -74,27 +97,40 @@ void main() {
   });
 
   group('calculateBezierCurve', () {
-    test('fails if step not in range', () {
-      expect(
-        () => calculateBezierCurve(
-          controlPoints: [
-            Vector2(0, 0),
-            Vector2(10, 10),
-          ],
-          step: 2,
-        ),
-        throwsA(isA<AssertionError>()),
-      );
+    test('rejects steps that cannot advance along the curve', () {
+      final controls = [Vector2.zero(), Vector2(10, 10)];
+      for (final step in [
+        2.0,
+        0.0,
+        -1.0,
+        double.nan,
+        double.infinity,
+        double.minPositive,
+      ]) {
+        expect(
+          () => calculateBezierCurve(controlPoints: controls, step: step),
+          throwsArgumentError,
+        );
+      }
     });
 
-    test('fails if not enough control points', () {
+    test('requires a start and an end point', () {
+      for (final controls in [
+        <Vector2>[],
+        [Vector2.zero()],
+      ]) {
+        expect(
+          () => calculateBezierCurve(controlPoints: controls),
+          throwsArgumentError,
+        );
+      }
+    });
+
+    test('an interval of one keeps both endpoints', () {
+      final controls = [Vector2(2, 3), Vector2(9, 4)];
       expect(
-        () => calculateBezierCurve(controlPoints: [Vector2.zero()]),
-        throwsA(isA<AssertionError>()),
-      );
-      expect(
-        () => calculateBezierCurve(controlPoints: []),
-        throwsA(isA<AssertionError>()),
+        calculateBezierCurve(controlPoints: controls, step: 1),
+        controls,
       );
     });
 
