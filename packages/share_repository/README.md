@@ -1,11 +1,7 @@
 # share_repository
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+[`shareText`](lib/src/share_repository.dart) は、渡されたURLと共有文をエンコードし、共有先に応じたリンクを返します。この処理だけで投稿されることはありません。
 
-Repository to facilitate sharing scores.
+[リンクのテスト](test/src/share_repository_test.dart)では空白や記号を含む文を使い、共有先ごとのURLを比較します。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

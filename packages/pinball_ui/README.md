@@ -1,11 +1,7 @@
 # pinball_ui
 
-[![style: very good analysis][very_good_analysis_badge]][very_good_analysis_link]
-[![License: MIT][license_badge]][license_link]
+[ボタン](lib/src/widgets/pinball_button.dart)や[ダイアログ](lib/src/dialog/pinball_dialog.dart)など、Flutterの画面に使う部品をまとめています。
 
-UI Toolkit for the Pinball Flutter Application
+[ボタンのテスト](test/src/widgets/pinball_button_test.dart)は、渡した文字列を画面から探して押し、指定した処理が呼ばれるか確かめます。
 
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
+[MIT License](../../LICENSE) · Very Good Ventures

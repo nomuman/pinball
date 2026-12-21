@@ -1,23 +1,7 @@
-<!--
-  Thanks for contributing!
+## 変更内容
 
-  Provide a description of your changes below and a general summary in the title
+どの操作で何が変わりますか。
 
-  Please look at the following checklist to ensure that your PR can be accepted quickly:
--->
+## 動作確認
 
-## Description
-
-<!--- Describe your changes in detail -->
-
-## Type of Change
-
-<!--- Put an `x` in all the boxes that apply: -->
-
-- [ ] ✨ New feature (non-breaking change which adds functionality)
-- [ ] 🛠️ Bug fix (non-breaking change which fixes an issue)
-- [ ] ❌ Breaking change (fix or feature that would cause existing functionality to change)
-- [ ] 🧹 Code refactor
-- [ ] ✅ Build configuration change
-- [ ] 📝 Documentation
-- [ ] 🗑️ Chore
+試した入力と結果、実行したテストを記載してください。画像を添えるときは、接続設定や個人の記録が写っていないか確認してください。

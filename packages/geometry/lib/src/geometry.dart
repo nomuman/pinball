@@ -2,16 +2,9 @@ import 'dart:math' as math;
 
 import 'package:vector_math/vector_math_64.dart';
 
-/// Calculates all [Vector2]s of a circumference.
+/// Samples an arc from [offsetAngle] through [angle] radians.
 ///
-/// A circumference can be achieved by specifying a [center] and a [radius].
-/// In addition, a semi-circle can be achieved by specifying its [angle] and an
-/// [offsetAngle] (both in radians).
-///
-/// The higher the [precision], the more [Vector2]s will be calculated;
-/// achieving a more rounded arc.
-///
-/// For more information read: https://en.wikipedia.org/wiki/Trigonometric_functions.
+/// [precision] counts both ends of the arc and must be at least two.
 List<Vector2> calculateArc({
   required Vector2 center,
   required double radius,
@@ -19,6 +12,9 @@ List<Vector2> calculateArc({
   double offsetAngle = 0,
   int precision = 100,
 }) {
+  if (precision < 2) {
+    throw RangeError.range(precision, 2, null, 'precision');
+  }
   final stepAngle = angle / (precision - 1);
 
   final points = <Vector2>[];
@@ -33,15 +29,9 @@ List<Vector2> calculateArc({
   return points;
 }
 
-/// Calculates all [Vector2]s of an ellipse.
+/// Samples a closed ellipse with its major axis along the y-axis.
 ///
-/// An ellipse can be achieved by specifying a [center], a [majorRadius] and a
-/// [minorRadius].
-///
-/// The higher the [precision], the more [Vector2]s will be calculated;
-/// achieving a more rounded ellipse.
-///
-/// For more information read: https://en.wikipedia.org/wiki/Ellipse.
+/// [precision] includes the repeated point at the end and must be at least two.
 List<Vector2> calculateEllipse({
   required Vector2 center,
   required double majorRadius,
@@ -54,6 +44,9 @@ List<Vector2> calculateEllipse({
     'range 0 < smallRadius <= bigRadius',
   );
 
+  if (precision < 2) {
+    throw RangeError.range(precision, 2, null, 'precision');
+  }
   final stepAngle = 2 * math.pi / (precision - 1);
 
   final points = <Vector2>[];
@@ -68,30 +61,28 @@ List<Vector2> calculateEllipse({
   return points;
 }
 
-/// Calculates all [Vector2]s of a bezier curve.
+/// Samples a Bezier curve at intervals of [step] between 0 and 1.
 ///
-/// A bezier curve of [controlPoints] that say how to create this curve.
-///
-/// First and last points specify the beginning and the end respectively
-/// of the curve. The inner points specify the shape of the curve and
-/// its turning points.
-///
-/// The [step] must be between zero and one (inclusive), indicating the
-/// precision to calculate the curve.
-///
-/// For more information read: https://en.wikipedia.org/wiki/B%C3%A9zier_curve
+/// Supply at least two [controlPoints]. The interval must be positive,
+/// large enough to advance the parameter, and no greater than one.
 List<Vector2> calculateBezierCurve({
   required List<Vector2> controlPoints,
   double step = 0.01,
 }) {
-  assert(
-    0 <= step && step <= 1,
-    'Step ($step) must be in range  0 <= step <= 1',
-  );
-  assert(
-    controlPoints.length >= 2,
-    'At least 2 control points needed to create a bezier curve',
-  );
+  if (!step.isFinite || step > 1 || 1 + step <= 1) {
+    throw ArgumentError.value(
+      step,
+      'step',
+      'Use a positive interval that advances the curve and is at most 1',
+    );
+  }
+  if (controlPoints.length < 2) {
+    throw ArgumentError.value(
+      controlPoints.length,
+      'controlPoints.length',
+      'A curve needs at least two points',
+    );
+  }
 
   var t = 0.0;
   final n = controlPoints.length - 1;
@@ -103,8 +94,9 @@ List<Vector2> calculateBezierCurve({
     for (var i = 0; i <= n; i++) {
       final point = controlPoints[i];
 
-      x += binomial(n, i) * math.pow(1 - t, n - i) * math.pow(t, i) * point.x;
-      y += binomial(n, i) * math.pow(1 - t, n - i) * math.pow(t, i) * point.y;
+      final weight = binomial(n, i) * math.pow(1 - t, n - i) * math.pow(t, i);
+      x += weight * point.x;
+      y += weight * point.y;
     }
     points.add(Vector2(x, y));
 
@@ -114,9 +106,7 @@ List<Vector2> calculateBezierCurve({
   return points;
 }
 
-/// Calculates the binomial coefficient of 'n' and 'k'.
-///
-/// For more information read: https://en.wikipedia.org/wiki/Binomial_coefficient
+/// Returns the binomial coefficient for [n] and [k].
 num binomial(num n, num k) {
   assert(0 <= k && k <= n, 'k ($k) and n ($n) must be in range 0 <= k <= n');
 
@@ -127,9 +117,7 @@ num binomial(num n, num k) {
   }
 }
 
-/// Calculate the factorial of 'n'.
-///
-/// For more information read: https://en.wikipedia.org/wiki/Factorial
+/// Returns the factorial of [n].
 num factorial(num n) {
   assert(n >= 0, 'Factorial is not defined for negative number n ($n)');
 
@@ -140,9 +128,7 @@ num factorial(num n) {
   }
 }
 
-/// Arithmetic mean position of all the [Vector2]s in a polygon.
-///
-/// For more information read: https://en.wikipedia.org/wiki/Centroid
+/// Returns the arithmetic mean of [vertices], with equal weight per vertex.
 Vector2 centroid(List<Vector2> vertices) {
   assert(vertices.isNotEmpty, 'Vertices must not be empty');
   final sum = vertices.reduce((a, b) => a + b);
