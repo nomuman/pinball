@@ -1,9 +1,6 @@
 name: pinball
 
-on:
-  pull_request:
-  push:
-    branches: [main]
+on: [pull_request, push]
 
 permissions:
   contents: read
@@ -13,25 +10,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  targets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      directories: ${{ steps.targets.outputs.directories }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: targets
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]]; then
+            BASE=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD || true)
+            if [[ "$BASE" == "$(git rev-parse HEAD)" ]]; then BASE=''; fi
+          elif ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE=''
+          fi
+          directories=(.)
+          for manifest in packages/*/pubspec.yaml; do
+            package=${manifest%/pubspec.yaml}
+            if [[ -z "$BASE" ]] || ! git diff --quiet "$BASE" HEAD -- .github/workflows/main.yaml "$package"; then
+              directories+=("$package")
+            fi
+          done
+          echo "directories=$(jq -cn '$ARGS.positional' --args "${directories[@]}")" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: targets
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        directory:
-          - .
-          - packages/authentication_repository
-          - packages/geometry
-          - packages/leaderboard_repository
-          - packages/pinball_audio
-          - packages/pinball_components
-          - packages/pinball_flame
-          - packages/pinball_theme
-          - packages/pinball_ui
-          - packages/platform_helper
-          - packages/share_repository
+        directory: ${{ fromJSON(needs.targets.outputs.directories) }}
     defaults:
       run:
         working-directory: ${{ matrix.directory }}

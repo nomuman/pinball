@@ -66,6 +66,6 @@ flutter test --coverage
 flutter build web --web-renderer html
 ```
 
-[CI](.github/workflows/main.yaml) はアプリ本体と `packages/` の10パッケージを個別にテストします。画像比較で差が出たときは、失敗したテストと同じ階層の `failures/` で実行画像と基準画像を比べてください。macOS と Linux で描画に差が出ることがあります。
+[CI](.github/workflows/main.yaml) はアプリ本体と `packages/` で変更のあったパッケージをテストします。CI の定義を変更した場合は10パッケージすべてが対象です。画像比較で差が出たときは、失敗したテストと同じ階層の `failures/` で実行画像と基準画像を比べてください。macOS と Linux で描画に差が出ることがあります。
 
 [MIT License](LICENSE) · Very Good Ventures
