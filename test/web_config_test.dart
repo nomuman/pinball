@@ -6,7 +6,21 @@ import 'package:pinball/web_config.dart';
 void main() {
   test('unconfigured builds supply no Firebase options', () {
     expect(const WebConfig().options, isNull);
+    expect(const WebConfig().missingKeys, hasLength(4));
     expect(const WebConfig(projectId: 'demo').options, isNull);
+  });
+
+  test('only unset or blank fields appear in the setup guide', () {
+    const config = WebConfig(
+      apiKey: 'test-key',
+      projectId: 'demo',
+      appId: ' ',
+    );
+    expect(config.options, isNull);
+    expect(
+      config.missingKeys,
+      ['FIREBASE_APP_ID', 'FIREBASE_MESSAGING_SENDER_ID'],
+    );
   });
 
   test('all required values are passed to FlutterFire', () {
@@ -16,6 +30,7 @@ void main() {
       apiKey: 'demo-key',
       messagingSenderId: 'demo-sender',
     );
+    expect(config.missingKeys, isEmpty);
     final options = config.options!;
     expect(options.apiKey, 'demo-key');
     expect(options.appId, 'demo-app');
