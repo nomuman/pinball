@@ -1,6 +1,6 @@
 # I/O Pinball · nomuman fork
 
-Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。Flutter と Flame で作られたゲームの実装を読み、手元の Firebase プロジェクトでランキング機能を試せます。
+Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。手元の Firebase でランキングを試せます。
 
 ![I/O Pinball](art/readme_header.png)
 
@@ -70,9 +70,10 @@ flutter pub get --enforce-lockfile
 flutter analyze
 flutter test --coverage
 (cd packages/leaderboard_repository && flutter test)
+(cd packages/pinball_components && flutter pub get && flutter test)
 flutter build web --web-renderer html
 ```
 
-[CI](.github/workflows/main.yaml) はアプリ本体と `packages/` で変更のあったパッケージをテストします。CI の定義を変更した場合は10パッケージすべてが対象です。画像比較で差が出たときは、失敗したテストと同じ階層の `failures/` で実行画像と基準画像を比べてください。macOS と Linux で描画に差が出ることがあります。
+[CI](.github/workflows/main.yaml) はアプリ本体と変更したパッケージをテストします。画像の差分はテストと同じ階層の `failures/` に出ます。[Apple シリコンでの画像比較](packages/pinball_components/README.md#画像比較)
 
 [MIT License](LICENSE) · Very Good Ventures
