@@ -104,9 +104,8 @@ class _WebStartupState extends State<WebStartup> {
         if (failed) ...[
           Text(
             ja
-                ? '通信環境を確認してください。開発者は接続先の設定と匿名ログインの有効化も確認してください。'
-                : 'Check your connection. If you run this build, '
-                    'verify the Firebase project and enable anonymous sign-in.',
+                ? '通信状況と Firebase の接続先、匿名ログインの設定を確認してください。'
+                : 'Check your network, Firebase and anonymous sign-in.',
           ),
           const SizedBox(height: 20),
           FilledButton(
@@ -127,16 +126,15 @@ class _WebStartupState extends State<WebStartup> {
           Text(
             ja
                 ? 'firebase.local.json の未設定項目'
-                : 'Add these missing fields to firebase.local.json.',
+                : 'Missing in firebase.local.json',
           ),
           const SizedBox(height: 12),
           SelectableText(widget.config.missingKeys.join('\n'), style: code),
           const SizedBox(height: 24),
           Text(
             ja
-                ? '初回の手順は README にあります。\n保存後にこのコマンドで起動します。'
-                : 'For a new project, follow the web setup in the README. '
-                    'Save the file and start again with this command.',
+                ? '保存後に再起動（初回は README を参照）'
+                : 'Restart after saving. See README for setup.',
           ),
           const SizedBox(height: 12),
           const SelectableText(_command, style: code),
@@ -161,9 +159,7 @@ class _WebStartupState extends State<WebStartup> {
                   child: Text(
                     _copied!
                         ? (ja ? 'コピーしました' : 'Copied')
-                        : (ja
-                            ? 'コマンドを選んでコピーできます。'
-                            : 'Select the command and copy it manually.'),
+                        : (ja ? 'コマンドを選んでコピー' : 'Select the command to copy.'),
                   ),
                 ),
             ],
