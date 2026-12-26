@@ -15,7 +15,7 @@ import 'package:share_repository/share_repository.dart';
 class App extends StatelessWidget {
   const App({
     Key? key,
-    required AuthenticationRepository authenticationRepository,
+    AuthenticationRepository? authenticationRepository,
     required LeaderboardRepository leaderboardRepository,
     required ShareRepository shareRepository,
     required PinballAudioPlayer pinballAudioPlayer,
@@ -27,7 +27,7 @@ class App extends StatelessWidget {
         _platformHelper = platformHelper,
         super(key: key);
 
-  final AuthenticationRepository _authenticationRepository;
+  final AuthenticationRepository? _authenticationRepository;
   final LeaderboardRepository _leaderboardRepository;
   final ShareRepository _shareRepository;
   final PinballAudioPlayer _pinballAudioPlayer;
@@ -37,7 +37,8 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider.value(value: _authenticationRepository),
+        if (_authenticationRepository != null)
+          RepositoryProvider.value(value: _authenticationRepository),
         RepositoryProvider.value(value: _leaderboardRepository),
         RepositoryProvider.value(value: _shareRepository),
         RepositoryProvider.value(value: _pinballAudioPlayer),

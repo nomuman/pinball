@@ -5,7 +5,14 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pinball/web_config.dart';
 
 class WebStartup extends StatefulWidget {
-  const WebStartup({required this.config, required this.start, super.key});
+  const WebStartup({
+    required this.config,
+    required this.start,
+    this.local,
+    super.key,
+  });
+
+  final Widget Function()? local;
 
   final WebConfig config;
   final Future<Widget> Function(FirebaseOptions) start;
@@ -18,11 +25,13 @@ class _WebStartupState extends State<WebStartup> {
   static const _command =
       'flutter run -d chrome --dart-define-from-file=firebase.local.json';
   bool? _copied;
+  Widget? _session;
   late final _options = widget.config.options;
   late Future<Widget>? _app = _options == null ? null : widget.start(_options);
 
   @override
   Widget build(BuildContext context) {
+    if (_session != null) return _session!;
     return FutureBuilder<Widget>(
       future: _app,
       builder: (context, result) {
@@ -91,6 +100,23 @@ class _WebStartupState extends State<WebStartup> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text('I/O Pinball', style: code),
+        if (widget.local != null) ...[
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () {
+              final session = widget.local!();
+              setState(() => _session = session);
+            },
+            child: Text(ja ? 'この端末で遊ぶ' : 'Play locally'),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            ja
+                ? 'スコアはこのタブだけに残り、再読み込みで消えます。'
+                : 'Scores stay in this tab until you reload.',
+          ),
+          const Divider(height: 32),
+        ],
         const SizedBox(height: 12),
         Text(
           heading,
