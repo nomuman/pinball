@@ -82,9 +82,41 @@ class _WebStartupState extends State<WebStartup> {
     }
   }
 
+  List<Widget> _localChoice(bool ja, {bool waiting = false}) {
+    return [
+      const SizedBox(height: 12),
+      Text(
+        ja
+            ? 'スコアはこのタブだけに残り、再読み込みで消えます。'
+            : 'Scores stay in this tab until you reload.',
+      ),
+      if (waiting)
+        Text(
+          ja
+              ? '匿名ログインは続く場合があります。得点は送信しません。'
+              : 'Anonymous sign-in may continue. Local scores stay here.',
+        ),
+      const SizedBox(height: 8),
+      FilledButton(
+        onPressed: () {
+          if (_session != null) return;
+          final session = widget.local!();
+          setState(() => _session = session);
+        },
+        child: Text(ja ? 'この端末で遊ぶ' : 'Play locally'),
+      ),
+    ];
+  }
+
   Widget _content(bool ja, bool failed) {
     if (_app != null && !failed) {
-      return Text(ja ? 'Firebase に接続中…' : 'Connecting to Firebase…');
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(ja ? 'Firebase に接続中…' : 'Connecting to Firebase…'),
+          if (widget.local != null) ..._localChoice(ja, waiting: true),
+        ],
+      );
     }
     const code = TextStyle(
       fontFamily: 'monospace',
@@ -101,20 +133,7 @@ class _WebStartupState extends State<WebStartup> {
       children: [
         const Text('I/O Pinball', style: code),
         if (widget.local != null) ...[
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () {
-              final session = widget.local!();
-              setState(() => _session = session);
-            },
-            child: Text(ja ? 'この端末で遊ぶ' : 'Play locally'),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            ja
-                ? 'スコアはこのタブだけに残り、再読み込みで消えます。'
-                : 'Scores stay in this tab until you reload.',
-          ),
+          ..._localChoice(ja),
           const Divider(height: 32),
         ],
         const SizedBox(height: 12),

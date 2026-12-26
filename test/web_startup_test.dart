@@ -36,6 +36,42 @@ void main() {
     expect(find.byKey(const Key('session')), findsOneWidget);
   });
 
+  for (final fails in const [true, false]) {
+    testWidgets('late Firebase response keeps local session (fails: $fails)',
+        (tester) async {
+      final connection = Completer<Widget>();
+      var starts = 0;
+      await tester.pumpWidget(
+        WebStartup(
+          config: config,
+          start: (_) => connection.future,
+          local: () {
+            starts++;
+            return const SizedBox(key: Key('local'));
+          },
+        ),
+      );
+      await tester.pump();
+      expect(find.textContaining('Connecting'), findsOneWidget);
+      expect(find.textContaining('until you reload'), findsOneWidget);
+      expect(find.textContaining('sign-in may'), findsOneWidget);
+      expect(find.text('Try again'), findsNothing);
+      await tester.tap(find.text('Play locally'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('local')), findsOneWidget);
+      if (fails) {
+        connection.completeError(StateError('late failure'));
+      } else {
+        connection.complete(const SizedBox(key: Key('online')));
+      }
+      await tester.pumpAndSettle();
+      expect(starts, 1);
+      expect(find.byKey(const Key('local')), findsOneWidget);
+      expect(find.byKey(const Key('online')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('lists only missing fields and never attempts sign in',
       (tester) async {
     tester.view
