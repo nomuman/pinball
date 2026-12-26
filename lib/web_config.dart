@@ -26,10 +26,10 @@ class WebConfig {
       return null;
     }
     return FirebaseOptions(
-      apiKey: apiKey,
-      appId: appId,
-      messagingSenderId: messagingSenderId,
-      projectId: projectId,
+      apiKey: apiKey.trim(),
+      appId: appId.trim(),
+      messagingSenderId: messagingSenderId.trim(),
+      projectId: projectId.trim(),
     );
   }
 }
