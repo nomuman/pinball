@@ -38,6 +38,21 @@ void main() {
     expect(options.projectId, 'demo');
   });
 
+  test('surrounding whitespace is removed from copied Firebase settings', () {
+    const config = WebConfig(
+      projectId: ' demo ',
+      appId: 'demo-app\n',
+      apiKey: '\tdemo-key',
+      messagingSenderId: ' demo-sender\r\n',
+    );
+    expect(config.missingKeys, isEmpty);
+    final options = config.options!;
+    expect(options.projectId, 'demo');
+    expect(options.appId, 'demo-app');
+    expect(options.apiKey, 'demo-key');
+    expect(options.messagingSenderId, 'demo-sender');
+  });
+
   test('the web entry point loads only the Flutter bootstrap script', () {
     final html = File('web/index.html').readAsStringSync();
     expect(RegExp('<script').allMatches(html), hasLength(1));
