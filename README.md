@@ -1,8 +1,21 @@
 # I/O Pinball · nomuman fork
 
-Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。手元の Firebase でランキングを試せます。
+Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。同じ端末を交代で使って、上位10人を競えます。
+
+**Pass the keyboard.** With Flutter 3.22.2 and Chrome, run the two commands below and choose **Play locally**. No Firebase project needed. The first player keeps their place on a tie. Reload to clear this tab’s scores.
 
 ![I/O Pinball](art/readme_header.png)
+
+## ひとつのキーボードで遊ぶ
+
+Flutter 3.22.2 と Chrome を用意します。
+
+```sh
+flutter pub get --enforce-lockfile
+flutter run -d chrome
+```
+
+「この端末で遊ぶ」を押して、1人ずつ交代します。得点はこのタブの中だけ。10位と同点なら先に入った人が残ります。再読み込みで全員の記録が消えます。Firebase の設定が揃っているビルドは従来どおり接続を試みます。通信エラー時も端末内で遊べます。
 
 ## このフォークで変えたところ
 
@@ -10,16 +23,9 @@ Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pin
 - **ランキング**　表示時と得点登録の判定時に [上位10件](packages/leaderboard_repository/lib/src/leaderboard_repository.dart) だけを取得します。[Firestore のルール](firestore.rules) は匿名認証済みの利用者に、英大文字3字のイニシャル、正の整数の得点、キャラクターの3項目だけの登録を許可します。
 - **共有**　共有先は現在のページです。URL に付いたクエリとフラグメントは取り除きます。
 
-## Web 版を起動する
+## オンラインのランキングを使う
 
-Flutter 3.22.2 と Chrome を用意します。まず、Firebase に接続せずに設定画面を開きます。
-
-```sh
-flutter pub get --enforce-lockfile
-flutter run -d chrome
-```
-
-4項目すべてが表示されたら、設定を読み込んでいない状態です。ゲームを動かすには、開発専用の [Firebase プロジェクト](https://firebase.google.com/docs/flutter/setup?platform=web) を使います。
+別の端末と順位を共有するときは、開発専用の [Firebase プロジェクト](https://firebase.google.com/docs/flutter/setup?platform=web) を使います。
 
 1. Web アプリを登録し、Authentication で匿名ログインを有効にします。
 2. Cloud Firestore に `prohibitedInitials/list` ドキュメントを作ります。`prohibitedInitials` フィールドは配列で、禁止する文字列がなければ空配列にします。登録時にルールから参照します。

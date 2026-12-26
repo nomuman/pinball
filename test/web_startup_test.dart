@@ -15,6 +15,27 @@ void main() {
     messagingSenderId: 'demo-sender',
   );
 
+  testWidgets('starts a local session without signing in', (tester) async {
+    var starts = 0;
+    await tester.pumpWidget(
+      WebStartup(
+        config: const WebConfig(),
+        start: (_) async => throw StateError('Unexpected sign in'),
+        local: () {
+          starts++;
+          return const SizedBox(key: Key('session'));
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(starts, 0);
+    expect(find.textContaining('until you reload'), findsOneWidget);
+    await tester.tap(find.text('Play locally'));
+    await tester.pumpAndSettle();
+    expect(starts, 1);
+    expect(find.byKey(const Key('session')), findsOneWidget);
+  });
+
   testWidgets('lists only missing fields and never attempts sign in',
       (tester) async {
     tester.view

@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:leaderboard_repository/leaderboard_repository.dart';
 import 'package:pinball/app/app.dart';
 import 'package:pinball/bootstrap.dart';
+import 'package:pinball/session_leaderboard.dart';
 import 'package:pinball/web_config.dart';
 import 'package:pinball/web_startup.dart';
 import 'package:pinball_audio/pinball_audio.dart';
@@ -34,8 +35,23 @@ Future<App> bootstrap(FirebaseOptions options) async {
   );
 }
 
+Widget localSession() {
+  return App(
+    leaderboardRepository: SessionLeaderboard(),
+    shareRepository: ShareRepository(appUrl: shareUrl(Uri.base)),
+    pinballAudioPlayer: PinballAudioPlayer(),
+    platformHelper: PlatformHelper(),
+  );
+}
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
-  runApp(const WebStartup(config: WebConfig(), start: bootstrap));
+  runApp(
+    const WebStartup(
+      config: WebConfig(),
+      start: bootstrap,
+      local: localSession,
+    ),
+  );
 }
