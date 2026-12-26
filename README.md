@@ -2,7 +2,7 @@
 
 Google と Very Good Ventures が Google I/O 2022 向けに制作した [I/O Pinball](https://github.com/flutter-team-archive/pinball) のフォークです。同じ端末を交代で使って、上位10人を競えます。
 
-**Pass the keyboard.** With Flutter 3.22.2 and Chrome, run the two commands below and choose **Play locally**. No Firebase project needed. The first player keeps their place on a tie. Reload to clear this tab’s scores.
+**Pass the keyboard.** With Flutter 3.22.2 and Chrome, run the two commands below and choose **Play locally**. No Firebase project needed. The first player keeps their place on a tie. Reload to clear this tab’s scores. If Firebase takes too long, choose **Play locally** while connecting. A late response cannot replace the local table. Anonymous sign-in may still complete.
 
 ![I/O Pinball](art/readme_header.png)
 
@@ -15,7 +15,7 @@ flutter pub get --enforce-lockfile
 flutter run -d chrome
 ```
 
-「この端末で遊ぶ」を押して、1人ずつ交代します。得点はこのタブの中だけ。10位と同点なら先に入った人が残ります。再読み込みで全員の記録が消えます。Firebase の設定が揃っているビルドは従来どおり接続を試みます。通信エラー時も端末内で遊べます。
+「この端末で遊ぶ」を押して、1人ずつ交代します。得点はこのタブの中だけ。10位と同点なら先に入った人が残ります。再読み込みで全員の記録が消えます。Firebase の設定が揃っているビルドは従来どおり接続を試みます。接続待ちや通信エラーの間も「この端末で遊ぶ」を選べます。後から接続できても途中でランキングは切り替わりません。開始済みの匿名ログインは続く場合がありますが、端末内の得点は送信しません。
 
 ## このフォークで変えたところ
 
