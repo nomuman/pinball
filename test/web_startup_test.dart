@@ -72,6 +72,34 @@ void main() {
     });
   }
 
+  testWidgets('a retry cannot replace a local session', (tester) async {
+    final first = Completer<Widget>();
+    final retry = Completer<Widget>();
+    var starts = 0;
+    await tester.pumpWidget(
+      WebStartup(
+        config: config,
+        start: (_) => ++starts == 1 ? first.future : retry.future,
+        local: () => const SizedBox(key: Key('local')),
+      ),
+    );
+    await tester.pump();
+    first.completeError(StateError('connection failed'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(starts, 2);
+    expect(find.textContaining('Connecting'), findsOneWidget);
+    await tester.tap(find.text('Play locally'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('local')), findsOneWidget);
+    retry.complete(const SizedBox(key: Key('online')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('local')), findsOneWidget);
+    expect(find.byKey(const Key('online')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('lists only missing fields and never attempts sign in',
       (tester) async {
     tester.view
