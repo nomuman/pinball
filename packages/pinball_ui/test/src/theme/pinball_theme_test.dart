@@ -4,6 +4,15 @@ import 'package:pinball_ui/pinball_ui.dart';
 void main() {
   group('PinballTheme', () {
     group('standard', () {
+      test('uses LINE Seed JP for labels, body and display text', () {
+        const family = 'packages/pinball_ui/LINE Seed JP';
+        final theme = PinballTheme.standard;
+        expect(theme.textTheme.bodyMedium!.fontFamily, family);
+        expect(theme.textTheme.displayLarge!.fontFamily, family);
+        expect(theme.primaryTextTheme.labelLarge!.fontFamily, family);
+        expect(theme.textTheme.bodyMedium!.fontFamilyFallback, isEmpty);
+      });
+
       test('displayLarge matches PinballTextStyle#displayLarge', () {
         expect(
           PinballTheme.standard.textTheme.displayLarge!.fontSize,

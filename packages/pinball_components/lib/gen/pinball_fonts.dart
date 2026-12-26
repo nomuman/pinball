@@ -1,14 +1,9 @@
-import 'package:pinball_components/gen/fonts.gen.dart';
+import 'package:pinball_ui/pinball_ui.dart';
 
-const String _fontPath = 'packages/pinball_components';
-
-/// Class with the fonts available on the pinball game
+/// Shared family for Flame text that renders outside the widget tree.
 class PinballFonts {
   PinballFonts._();
 
-  /// Mono variation of the Pixeloid font
-  static const String pixeloidMono = '$_fontPath/${FontFamily.pixeloidMono}';
-
-  /// Sans variation of the Pixeloid font
-  static const String pixeloidSans = '$_fontPath/${FontFamily.pixeloidSans}';
+  /// The same package-qualified name as the Material theme.
+  static const String lineSeedJp = PinballTextStyle.fontFamily;
 }

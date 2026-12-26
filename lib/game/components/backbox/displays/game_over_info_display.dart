@@ -18,7 +18,7 @@ final _titleTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.6,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
   ),
 );
 
@@ -26,7 +26,7 @@ final _titleBoldTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.4,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
     fontWeight: FontWeight.bold,
   ),
 );
@@ -35,7 +35,7 @@ final _linkTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.7,
     color: PinballColors.orange,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
     fontWeight: FontWeight.bold,
   ),
 );
@@ -44,7 +44,7 @@ final _descriptionTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.6,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
   ),
 );
 

@@ -17,7 +17,7 @@ final _descriptionTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.6,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
   ),
 );
 

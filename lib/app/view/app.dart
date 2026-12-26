@@ -52,6 +52,7 @@ class App extends StatelessWidget {
         ],
         child: MaterialApp(
           title: 'I/O Pinball',
+          debugShowCheckedModeBanner: false,
           theme: PinballTheme.standard,
           localizationsDelegates: const [
             AppLocalizations.delegate,

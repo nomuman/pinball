@@ -308,6 +308,7 @@ class PreviewLine extends PositionComponent with HasGameRef<DebugPinballGame> {
 class _DebugInformation extends Component with HasGameRef<DebugPinballGame> {
   final _debugTextPaint = TextPaint(
     style: const TextStyle(
+      fontFamily: PinballFonts.lineSeedJp,
       color: Colors.green,
       fontSize: 10,
     ),

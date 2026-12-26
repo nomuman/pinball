@@ -6,6 +6,5 @@
 class FontFamily {
   FontFamily._();
 
-  static const String pixeloidMono = 'PixeloidMono';
-  static const String pixeloidSans = 'PixeloidSans';
+  static const String lineSeedJp = 'LINE Seed JP';
 }

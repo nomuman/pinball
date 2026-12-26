@@ -35,15 +35,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
-  fonts:
-    - family: PixeloidSans
-      fonts:
-        - asset: fonts/PixeloidSans-nR3g1.ttf
-        - asset: fonts/PixeloidSansBold-RpeJo.ttf
-          weight: 700
-    - family: PixeloidMono
-      fonts:
-        - asset: fonts/PixeloidMono-1G8ae.ttf
 
   assets:
     - assets/images/
