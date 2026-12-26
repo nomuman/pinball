@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pinball/web_config.dart';
+import 'package:pinball_ui/pinball_ui.dart';
 
 class WebStartup extends StatefulWidget {
   const WebStartup({
@@ -40,6 +41,10 @@ class _WebStartupState extends State<WebStartup> {
             result.hasError && result.connectionState == ConnectionState.done;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            fontFamily: PinballTextStyle.fontFamily,
+            fontFamilyFallback: const [],
+          ),
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           supportedLocales: const [Locale('en'), Locale('ja')],
           home: Builder(
@@ -55,6 +60,7 @@ class _WebStartupState extends State<WebStartup> {
     return Material(
       color: const Color(0xff142134),
       textStyle: const TextStyle(
+        fontFamily: PinballTextStyle.fontFamily,
         fontSize: 16,
         height: 1.55,
         color: Color(0xffe4edf6),
@@ -119,7 +125,7 @@ class _WebStartupState extends State<WebStartup> {
       );
     }
     const code = TextStyle(
-      fontFamily: 'monospace',
+      fontFamily: PinballTextStyle.fontFamily,
       fontSize: 14,
       color: Color(0xffa4e8ff),
       height: 1.6,

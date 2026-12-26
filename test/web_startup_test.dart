@@ -133,6 +133,12 @@ void main() {
     expect(find.textContaining('FIREBASE_MESSAGING_SENDER_ID'), findsOneWidget);
     expect(find.textContaining('FIREBASE_API_KEY'), findsNothing);
     expect(find.textContaining('private-value'), findsNothing);
+    const family = 'packages/pinball_ui/LINE Seed JP';
+    final copy = tester.widgetList<SelectableText>(find.byType(SelectableText));
+    expect(copy, isNotEmpty);
+    for (final text in copy) {
+      expect(text.style!.fontFamily, family);
+    }
     final command = find.textContaining('--dart-define-from-file=');
     await tester.ensureVisible(command);
     await tester.pumpAndSettle();

@@ -6,6 +6,8 @@ class PinballTheme {
   /// Standard [ThemeData] for Pinball UI
   static ThemeData get standard {
     return ThemeData(
+      fontFamily: PinballTextStyle.fontFamily,
+      fontFamilyFallback: const [],
       textTheme: _textTheme,
     );
   }

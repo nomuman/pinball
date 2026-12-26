@@ -17,7 +17,7 @@ final _bodyTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 3,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
   ),
 );
 
@@ -25,7 +25,7 @@ final _subtitleTextPaint = TextPaint(
   style: const TextStyle(
     fontSize: 1.8,
     color: PinballColors.white,
-    fontFamily: PinballFonts.pixeloidSans,
+    fontFamily: PinballFonts.lineSeedJp,
   ),
 );
 

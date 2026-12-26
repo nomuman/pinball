@@ -25,14 +25,12 @@ flutter:
     - assets/images/dialog/
     - assets/images/button/
   fonts:
-    - family: PixeloidSans
+    - family: LINE Seed JP
       fonts:
-        - asset: fonts/PixeloidSans-nR3g1.ttf
-        - asset: fonts/PixeloidSansBold-RpeJo.ttf
+        - asset: fonts/LINESeedJP-Regular.ttf
+          weight: 400
+        - asset: fonts/LINESeedJP-Bold.ttf
           weight: 700
-    - family: PixeloidMono
-      fonts:
-        - asset: fonts/PixeloidMono-1G8ae.ttf
 
 flutter_gen:
   line_length: 80
